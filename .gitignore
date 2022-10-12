@@ -66,3 +66,10 @@ node_modules/
 .env
 .DS_Store
 *.DS_Store
+emulator-data/firestore_export/firestore_export.overall_export_metadata
+emulator-data/firestore_export/all_namespaces/all_kinds/all_namespaces_all_kinds.export_metadata
+emulator-data/firestore_export/all_namespaces/all_kinds/output-0
+firebase-export-1665176429750M5DzZO/firestore_export/firestore_export.overall_export_metadata
+firebase-export-1665176429750M5DzZO/firestore_export/all_namespaces/all_kinds/all_namespaces_all_kinds.export_metadata
+firebase-export-1665176429750M5DzZO/firestore_export/all_namespaces/all_kinds/output-0
+firebase-export-1665519631473iFgw7V/firestore_export/firestore_export.overall_export_metadata
