@@ -293,8 +293,8 @@ graph LR
     end
     
     subgraph "Firestore Collections"
-        U[/users/{uid}]
-        L[/leaderboard/{uid}]
+        U[/users/UID]
+        L[/leaderboard/UID]
     end
     
     subgraph "Server Operations"
