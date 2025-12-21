@@ -176,7 +176,7 @@ A minimal Unity C# example can be added separately or embedded later.
 
 ## 11. Testing
 
-Run tests against emulators:
+Run tests:
 
 ```
 npm --prefix functions run test
@@ -185,11 +185,110 @@ npm --prefix functions run test
 Included tests validate:
 
 • Unauthenticated requests are rejected  
-• Authenticated requests write expected Firestore data  
+• Request validation (method, headers, body)  
+• Score validation (type, range, integer requirement)
 
 ---
 
-## 12. Deployment
+## 12. Verification
+
+This section describes how to verify the MVP is working correctly.
+
+### Prerequisites
+
+• Java 21 or higher (required for Firebase Emulators)
+• Node.js 16 or higher
+• Firebase CLI installed globally
+
+### Build and Test
+
+```bash
+# Install dependencies
+npm --prefix functions install
+
+# Build the functions
+npm --prefix functions run build
+
+# Run tests
+npm --prefix functions run test
+```
+
+**Expected output**: All tests should pass, validating:
+- Authentication requirements are enforced
+- Invalid requests are rejected with appropriate error codes
+- Score validation works correctly (positive integers only, maximum enforced)
+
+### Local Emulator Testing
+
+```bash
+# Start emulators (requires Java 21+)
+firebase emulators:start --import=./emulator-data
+```
+
+The emulators will start on:
+- Auth: `http://localhost:9099`
+- Firestore: `http://localhost:8080`
+- Functions: `http://localhost:5001`
+- Emulator UI: `http://localhost:4000`
+
+You can test the submitScore endpoint manually using curl:
+
+```bash
+# This should return 401 Unauthorized (no token)
+curl -X POST http://localhost:5001/fir-unitygamebussbackend/us-central1/submitScore \
+  -H "Content-Type: application/json" \
+  -d '{"score": 1234}'
+```
+
+---
+
+## 13. Assumptions made for MVP
+
+The following assumptions were made during MVP implementation:
+
+1. **Maximum Score**: Set to 999999 as a reasonable upper bound. Can be configured in `functions/src/index.ts`.
+
+2. **Cooldown**: The README mentioned "optional cooldown between submissions" but this was not implemented as it was marked optional. The MVP allows unlimited submissions from authenticated users.
+
+3. **Seeded Emulator Data**: The existing emulator data is preserved and imported on emulator start, but no additional seed data was created for the MVP.
+
+4. **Error Responses**: All error responses follow a consistent JSON format with `error` and `message` fields for client-side error handling.
+
+5. **CORS**: CORS headers are set to allow all origins (`*`) for development convenience. In production, this should be restricted to specific domains.
+
+6. **Anonymous Auth**: Firebase Auth with anonymous sign-in is supported but not explicitly implemented or tested in the backend (server accepts any valid Firebase ID token).
+
+---
+
+## 14. Sensitive information review
+
+**Status**: ✅ Complete
+
+**Files Reviewed**:
+- Source code (`functions/src/`)
+- Configuration files (`firebase.json`, `firestore.rules`, `firestore.indexes.json`, `.firebaserc`)
+- Environment files (`.env` - none present)
+- Package files (`package.json`, `package-lock.json`)
+- Test files (`functions/test/`)
+- Emulator data (`emulator-data/`)
+
+**Findings**:
+- ✅ No API keys or secrets found in source code
+- ✅ No credentials in configuration files
+- ✅ Project ID in `.firebaserc` is a Firebase project identifier (public, not sensitive)
+- ✅ No environment variables with secrets
+- ✅ `.gitignore` properly configured to exclude sensitive files (`.env`, Firebase cache)
+- ✅ Emulator data contains only test/seed data, no production credentials
+
+**Recommendations**:
+- Before production deployment, create a `.env` file for sensitive configuration (do not commit it)
+- Store production API keys and service account credentials outside of version control
+- Use Firebase project-specific service accounts for production deployments
+- Rotate any credentials if you suspect they may have been exposed
+
+---
+
+## 15. Deployment
 
 Select Firebase project:
 
@@ -207,7 +306,7 @@ Always verify behavior locally using emulators before deploying.
 
 ---
 
-## 13. What this template does not include
+## 16. What this template does not include
 
 • Multiplayer matchmaking  
 • Real-time authoritative game servers  
@@ -218,7 +317,7 @@ These are intentionally out of scope.
 
 ---
 
-## 14. When to use this repository
+## 17. When to use this repository
 
 Use this template if you need:
 
@@ -234,6 +333,8 @@ Do not use it if you need:
 
 ---
 
-## 15. License
+## 18. License
 
-MIT. Fork it, adapt it, and ship.
+MIT. See [LICENSE](LICENSE) file for details.
+
+See also [DISCLOSURE.md](DISCLOSURE.md) for important information about AI-assisted development and security responsibilities.
