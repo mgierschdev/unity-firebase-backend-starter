@@ -4,12 +4,12 @@
     "lint": "eslint --ext .js,.ts .",
     "build": "tsc",
     "build:watch": "tsc --watch",
-    "serve": "npm run build && firebase emulators:start --only functions",
+    "serve": "npm run build && firebase emulators:start --import=../emulator-data",
     "shell": "npm run build && firebase functions:shell",
     "start": "npm run shell",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test": "mocha --reporter spec"
+    "test": "npm run build && mocha --require ts-node/register --extensions ts --timeout 15000 test/**/*.test.ts"
   },
   "engines": {
     "node": "16"
@@ -20,13 +20,18 @@
     "firebase-functions": "^3.18.0"
   },
   "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
     "@typescript-eslint/eslint-plugin": "^5.12.0",
     "@typescript-eslint/parser": "^5.12.0",
+    "axios": "^1.13.2",
+    "chai": "^6.2.1",
     "eslint": "^8.9.0",
     "eslint-config-google": "^0.14.0",
     "eslint-plugin-import": "^2.25.4",
     "firebase-functions-test": "^0.2.3",
     "mocha": "^10.0.0",
+    "ts-node": "^10.9.2",
     "typescript": "^4.5.4"
   },
   "private": true
