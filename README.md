@@ -289,16 +289,16 @@ See `firestore.rules` for exact definitions.
 ```mermaid
 graph LR
     subgraph "Client Operations"
-        C[Unity Client<br/>Authenticated User]
+        C["Unity Client<br/>Authenticated User"]
     end
     
     subgraph "Firestore Collections"
-        U[/users/UID]
-        L[/leaderboard/UID]
+        U["/users/UID"]
+        L["/leaderboard/UID"]
     end
     
     subgraph "Server Operations"
-        CF[Cloud Functions<br/>Admin SDK]
+        CF["Cloud Functions<br/>Admin SDK"]
     end
     
     %% Client permissions
