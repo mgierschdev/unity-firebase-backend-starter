@@ -350,8 +350,8 @@ flowchart TD
     Init --> SignIn[Sign In User<br/>Anonymous or Email]
     SignIn --> GetToken[Get ID Token from<br/>FirebaseAuth]
     GetToken --> PrepReq[Prepare HTTP Request<br/>POST /submitScore]
-    PrepReq --> AddAuth[Add Authorization Header<br/>Bearer {token}]
-    AddAuth --> AddBody[Add JSON Body<br/>{score: value}]
+    PrepReq --> AddAuth[Add Authorization Header<br/>Bearer TOKEN]
+    AddAuth --> AddBody[Add JSON Body<br/>score: value]
     AddBody --> Send[Send UnityWebRequest]
     Send --> WaitResp{Wait for Response}
     
